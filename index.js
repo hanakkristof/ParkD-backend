@@ -47,4 +47,11 @@ app.post("/api/deleteImage", async (req, resp) =>{
 })
 
 const port = process.env.PORT || 8000
-app.listen(port, ()=>console.log("Az app a következő porton fut: ", port))
+
+if (process.env.NODE_ENV !== "test") {
+  app.listen(port, () =>
+    console.log("Az app a következő porton fut: ", port)
+  )
+}
+
+export default app;
